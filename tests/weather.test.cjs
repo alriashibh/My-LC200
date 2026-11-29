@@ -1,0 +1,7 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+function weather(fetch,data={}){const c=vm.createContext({window:{},localStorage:{getItem:k=>data[k]??null,setItem:(k,v)=>data[k]=v},console,Intl,fetch,setTimeout:f=>setTimeout(f,1),clearTimeout,setInterval:()=>0,clearInterval,AbortController});for(const f of ['services/store.js','services/weather.js'])vm.runInContext(fs.readFileSync('03_UI_UX_Design/Interactive_Prototype/'+f,'utf8'),c);return c.window.LC;}
+const wait=()=>new Promise(r=>setTimeout(r,40));
+test('offline without cache is unavailable, never demo',async()=>{const l=weather(()=>Promise.reject(new Error('offline')));l.weather.refresh();await wait();assert.equal(l.weather.get().status,'unavailable');assert.equal(l.weather.get().data,null)});
+test('offline uses timestamped cache',async()=>{const l=weather(()=>Promise.reject(new Error('offline')),{'lcos.weather.cache':JSON.stringify({data:{temp:25,daily:[]},fetchedAt:1000})});l.weather.refresh();await wait();assert.equal(l.weather.get().status,'cached');assert.equal(l.weather.get().fetchedAt,1000)});
+test('malformed payload is not live',async()=>{const l=weather(()=>Promise.resolve({ok:true,json:()=>Promise.resolve({current:{temperature_2m:null},daily:{time:['x']}})}));l.weather.refresh();await wait();assert.equal(l.weather.get().status,'unavailable')});
+test('Bahrain date rolls at local midnight',()=>{const l=weather(undefined);assert.equal(l.bahrainDate('2026-11-16T21:01:00Z'),'2026-11-17')});

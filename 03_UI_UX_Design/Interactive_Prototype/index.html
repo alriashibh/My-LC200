@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-phase="day" data-ui="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LandCruiser Automotive OS — interactive prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-route="home">
+<div id="stage"><canvas id="scene" aria-label="Interactive 3D vehicle"></canvas><div id="hotspots"></div><p id="gl-msg" hidden></p></div>
+<div id="scrim"></div>
+<main id="home">
+  <section class="left-col">
+    <div id="left-top"></div>
+    <div id="left-bottom"></div>
+    <aside id="panel" class="glass" hidden aria-live="polite"></aside>
+  </section>
+  <div id="status"></div>
+  <div id="views" role="group"></div>
+  <button type="button" id="apps-btn" class="glass" data-act="go" data-route="apps"></button>
+</main>
+<section id="screen" hidden></section>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="assets/three.min.js"></script>
+<script src="demo-data/demo-data.js"></script>
+<script src="services/store.js"></script>
+<script src="services/i18n.js"></script>
+<script src="services/weather.js"></script>
+<script src="services/telemetry.js"></script>
+<script src="vehicle3d/vehicle-model.js"></script>
+<script src="vehicle3d/scene.js"></script>
+<script src="screens/screens.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
